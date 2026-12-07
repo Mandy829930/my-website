@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#14b8a6" />
+  <meta name="description" content="校园教学一体化平台统一访问入口，一键进入智慧教学工作台。" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>校园教学一体化平台 · 访问入口</title>
+
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="preload" as="image" href="./assets/logo.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- 纯装饰背景层（对辅助技术隐藏） -->
+  <div class="backdrop" aria-hidden="true">
+    <span class="orb orb--a"></span>
+    <span class="orb orb--b"></span>
+    <span class="grid"></span>
+  </div>
+
+  <main class="stage">
+    <section class="card" aria-labelledby="brandName">
+      <!-- 品牌 -->
+      <header class="brand">
+        <img class="brand__logo" src="./assets/logo.svg" alt="" width="52" height="52" />
+        <div class="brand__text">
+          <h1 class="brand__name" id="brandName">校园教学一体化平台</h1>
+          <p class="brand__tagline">智慧教学 · 一体化工作台</p>
+        </div>
+        <span class="brand__badge">演示环境</span>
+      </header>
+
+      <div class="divider" role="presentation"></div>
+
+      <!-- 跳转状态 -->
+      <div class="status">
+        <div class="countdown" id="countdown" role="timer" aria-live="polite" aria-label="自动跳转倒计时">
+          <svg class="countdown__ring" viewBox="0 0 120 120" aria-hidden="true">
+            <circle class="countdown__track" cx="60" cy="60" r="52" />
+            <circle class="countdown__progress" id="ringProgress" cx="60" cy="60" r="52" />
+          </svg>
+          <span class="countdown__number" id="countdownNumber">5</span>
+        </div>
+        <div class="status__copy">
+          <p class="status__title" id="statusTitle">正在进入平台…</p>
+          <p class="status__hint" id="statusHint">即将自动跳转，请稍候</p>
+        </div>
+      </div>
+
+      <!-- 主操作 -->
+      <div class="actions">
+        <button class="btn btn--primary" id="enterBtn" type="button">
+          <span>立即进入平台</span>
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+        <button class="btn btn--ghost" id="cancelBtn" type="button">取消自动跳转</button>
+      </div>
+
+      <!-- 分享区 -->
+      <div class="share">
+        <div class="share__link">
+          <div class="share__meta">
+            <span class="share__label">对外分享链接</span>
+            <span class="share__note">复制后请完整发送</span>
+          </div>
+          <div class="share__row">
+            <code class="share__url" id="shortUrl">spoo.me/campus-teach</code>
+            <button class="icon-btn" id="copyBtn" type="button" aria-label="复制分享链接" title="复制分享链接">
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <rect x="7" y="7" width="9" height="9" rx="2" stroke="currentColor" stroke-width="1.6" />
+                <path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="share__qr">
+          <!-- 二维码为预生成的静态矢量图，前端零依赖、任意尺寸清晰 -->
+          <div class="qr-frame">
+            <img class="qr-img" src="./assets/qrcode.svg" width="116" height="116"
+                 alt="扫码打开 spoo.me/campus-teach 短链的二维码" />
+          </div>
+          <p class="share__qr-text">扫码打开入口<br /><span>无需登录</span></p>
+        </div>
+      </div>
+
+      <!-- 备用 / 兜底入口 -->
+      <p class="fallback">
+        打不开？试试
+        <a id="fallbackLink" href="https://spoo.me/campus-teach" rel="noopener noreferrer">备用入口</a>
+        <span class="fallback__sep" aria-hidden="true">·</span>
+        按 <kbd>Enter</kbd> 立即进入
+      </p>
+    </section>
+
+    <footer class="footer">
+      <span>© 2026 校园教学一体化平台</span>
+      <span class="footer__dot" aria-hidden="true">·</span>
+      <span>统一访问入口</span>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <div class="noscript">
+      需要启用 JavaScript 才能自动跳转，
+      <a href="https://spoo.me/campus-teach">点此手动进入平台</a>。
+    </div>
+  </noscript>
+
+  <script src="./script.js" defer></script>
+</body>
+</html>
